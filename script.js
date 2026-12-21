@@ -28,7 +28,7 @@ if (menuButton && siteNav) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 680) closeMenu();
+    if (window.innerWidth > 900) closeMenu();
   });
 }
 

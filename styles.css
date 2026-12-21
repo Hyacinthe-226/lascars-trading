@@ -1303,15 +1303,88 @@ button {
 }
 
 @media (max-width: 900px) {
+  .site-header {
+    min-height: 4.8rem;
+  }
+
+  .wordmark-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 1.45rem;
+  }
+
+  .wordmark-text {
+    font-size: 0.67rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    border: 1px solid rgba(var(--paper-rgb), 0.35);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 1rem;
+    height: 1px;
+    background: var(--paper);
+    transition: transform 180ms ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(0.19rem) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-0.19rem) rotate(-45deg);
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% - 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 var(--page-gutter) 1rem;
+    background: var(--ink);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 0.9rem 0;
+    border-top: 1px solid rgba(var(--paper-rgb), 0.13);
+    font-size: 0.76rem;
+  }
+
+  .site-nav .nav-contact {
+    margin-top: 0.45rem;
+    padding: 0.85rem;
+    border: 1px solid rgba(var(--paper-rgb), 0.34);
+    border-radius: var(--radius-pill);
+  }
+
   .hero {
     min-height: auto;
-    grid-template-columns: 1fr 0.82fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
     gap: 2.5rem;
     padding-top: 9rem;
   }
 
   .training-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .training-card,
@@ -1333,7 +1406,7 @@ button {
   }
 
   .focus-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .focus-note {
@@ -1354,7 +1427,7 @@ button {
   }
 
   .stats-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stats-aside {
@@ -1371,6 +1444,24 @@ button {
     margin: 0;
   }
 
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-top: 8rem;
+  }
+
+  .hero-visual {
+    width: min(100%, 32rem);
+    margin-inline: auto;
+  }
+
+  .intro-layout,
+  .social-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 680px) {
@@ -1520,10 +1611,13 @@ button {
 
   .intro h2,
   .approach h2,
-  .training h2,
   .journey h2,
   .social h2 {
     font-size: clamp(3rem, 14vw, 5rem);
+  }
+
+  .training h2 {
+    font-size: clamp(1.4rem, 7.4vw, 3.25rem);
   }
 
   .intro-body {
