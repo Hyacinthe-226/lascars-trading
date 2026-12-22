@@ -779,7 +779,7 @@ button {
 
 .focus-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 0.8fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 1rem;
   margin-top: 3.5rem;
@@ -863,36 +863,6 @@ button {
   font-size: 1.1rem;
 }
 
-.focus-note {
-  display: flex;
-  min-height: 21rem;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.7rem 0.5rem 1.2rem 1.5rem;
-}
-
-.note-mark {
-  color: var(--signal);
-  font-size: 2rem;
-}
-
-.focus-note p {
-  max-width: 15rem;
-  margin: auto 0;
-  font-family: var(--body);
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-}
-
-.focus-note > span:last-child {
-  max-width: 15rem;
-  color: rgba(var(--ink-rgb), 0.58);
-  font-size: 0.6rem;
-  line-height: 1.6;
-}
-
 .numbers {
   position: relative;
   overflow: hidden;
@@ -923,7 +893,7 @@ button {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 0.72fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
   margin-top: 5rem;
 }
@@ -970,28 +940,6 @@ button {
 .stat-source {
   color: rgba(var(--paper-rgb), 0.48);
   font-size: 0.56rem;
-}
-
-.stats-aside {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 0 1.5rem;
-}
-
-.stats-aside-mark {
-  color: var(--signal);
-  font-family: var(--display);
-  font-size: 3.4rem;
-  line-height: 0.9;
-}
-
-.stats-aside p {
-  max-width: 16rem;
-  margin: 1rem 0 0;
-  color: rgba(var(--paper-rgb), 0.64);
-  font-size: 0.7rem;
-  line-height: 1.8;
 }
 
 .journey-heading {
@@ -1409,17 +1357,6 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .focus-note {
-    grid-column: 1 / -1;
-    min-height: 12rem;
-    padding: 1.2rem 0;
-  }
-
-  .focus-note p {
-    max-width: 30rem;
-    margin: 1rem 0;
-  }
-
   .training-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -1428,20 +1365,6 @@ button {
 
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stats-aside {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 1rem;
-    padding: 0;
-  }
-
-  .stats-aside p {
-    max-width: 27rem;
-    margin: 0;
   }
 
 }
@@ -1655,10 +1578,6 @@ button {
     min-height: 18rem;
   }
 
-  .focus-note {
-    grid-column: auto;
-  }
-
   .training-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -1703,11 +1622,6 @@ button {
 
   .stat-value {
     font-size: clamp(5.5rem, 22vw, 7.5rem);
-  }
-
-  .stats-aside {
-    grid-column: auto;
-    align-items: flex-start;
   }
 
   .timeline {
@@ -1837,8 +1751,6 @@ body {
 .training-price strong,
 .training-action b,
 .card-arrow,
-.note-mark,
-.stats-aside-mark,
 .social-card-arrow,
 .timeline-date,
 .timeline-link,
@@ -1854,10 +1766,8 @@ body {
 .intro-body .lead,
 .approach-heading > p:last-child,
 .focus-card p,
-.focus-note > span:last-child,
 .stat-label,
 .stat-source,
-.stats-aside p,
 .timeline-tag,
 .timeline-content p,
 .timeline-footnote,
@@ -2149,4 +2059,60 @@ body {
 
 .menu-toggle[aria-expanded="true"] span {
   background: var(--finance-gold);
+}
+
+.not-found {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(2rem, 8vw, 6rem);
+  background: var(--finance-main);
+  color: var(--finance-title);
+  text-align: center;
+}
+
+.not-found-content {
+  max-width: 42rem;
+}
+
+.not-found-code {
+  color: var(--finance-gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.not-found h1 {
+  margin: 1.4rem 0;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: -0.05em;
+}
+
+.not-found p {
+  color: var(--finance-secondary);
+  line-height: 1.8;
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.not-found-links a {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--finance-border);
+  border-radius: var(--radius-pill);
+  color: var(--finance-title);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.not-found-links a:hover,
+.not-found-links a:focus-visible {
+  border-color: var(--finance-gold);
+  color: var(--finance-gold);
 }

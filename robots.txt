@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lascars-tradingfx.vercel.app/sitemap.xml
