@@ -1016,6 +1016,89 @@ button {
   font-size: 0.58rem;
 }
 
+.distinction-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.72fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: 5.5rem;
+}
+
+.distinction-heading h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(3.2rem, 6.5vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.distinction-heading h2 em {
+  color: var(--signal);
+  font-style: normal;
+}
+
+.distinction-heading > p {
+  max-width: 32rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.distinction-gallery {
+  display: grid;
+  max-width: 54rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: 3.5rem auto 0;
+}
+
+.distinction-certificate,
+.distinction-moment {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--finance-border, var(--signal));
+  border-radius: var(--radius-card);
+  background: var(--finance-main, var(--ink));
+}
+
+.distinction-certificate img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: center;
+}
+
+.distinction-moments {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  align-content: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.distinction-moment {
+  display: flex;
+  flex-direction: column;
+}
+
+.distinction-moment img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  flex: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.distinction-certificate figcaption,
+.distinction-moment figcaption {
+  padding: 0.9rem 1rem;
+  color: var(--finance-secondary, var(--ink));
+  font-size: 0.65rem;
+  line-height: 1.5;
+}
+
 .social-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1363,6 +1446,11 @@ button {
     gap: 1.4rem;
   }
 
+  .distinction-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1646,6 +1734,41 @@ button {
     gap: 2rem;
   }
 
+  .distinction-heading {
+    margin-top: 3.5rem;
+  }
+
+  .distinction-heading h2 {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+  }
+
+  .distinction-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2.4rem;
+  }
+
+  .distinction-certificate {
+    width: min(100%, 28rem);
+    margin-inline: auto;
+  }
+
+  .distinction-moments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 0.75rem;
+  }
+
+  .distinction-moment img {
+    aspect-ratio: 0.72;
+    flex: none;
+  }
+
+  .distinction-moment figcaption {
+    padding: 0.75rem;
+    font-size: 0.58rem;
+  }
+
   .contact-top {
     align-items: flex-start;
     flex-direction: column;
@@ -1771,6 +1894,9 @@ body {
 .timeline-tag,
 .timeline-content p,
 .timeline-footnote,
+.distinction-heading > p,
+.distinction-certificate figcaption,
+.distinction-moment figcaption,
 .social-copy > p:last-child,
 .social-card-index,
 .social-card-handle,
